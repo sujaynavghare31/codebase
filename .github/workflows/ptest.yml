@@ -20,6 +20,7 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -30,8 +31,9 @@ jobs:
         node-version: lts/*
         cache: 'npm'
 
+    # FIXED: Placed correctly inside steps with the --force flag added
     - name: Install dependencies
-      run: npm ci || npm install
+      run: npm ci --force || npm install --force
 
     - name: Get Playwright version
       id: playwright-version
